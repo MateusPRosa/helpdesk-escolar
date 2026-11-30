@@ -32,9 +32,9 @@ Caso de uso 3 – Alterar status do chamado
 - Objetivo: atualizar o andamento de um chamado.
 - Pré-condição: existe pelo menos um chamado cadastrado.
 - Fluxo principal:
-  1. O usuário localiza o chamado na lista.
-  2. O usuário escolhe um novo status no seletor do cartão.
-  3. O sistema salva o novo status e atualiza a lista.
+  . O usuário localiza o chamado na lista.
+  . O usuário escolhe um novo status no seletor do cartão.
+  . O sistema salva o novo status e atualiza a lista.
 - Fluxo alternativo: se o chamado não for encontrado, o sistema mostra um alerta de erro.
 - Pós-condição: o novo status continua após recarregar a página.
 
@@ -51,9 +51,9 @@ Excluir chamado (melhoria 1)
 - Objetivo: remover um chamado que não é mais necessário.
 - Pré-condição: existe pelo menos um chamado cadastrado e o usuário está em "Ver Chamados".
 - Fluxo principal:
-  1. O usuário clica no botão "Excluir" do cartão do chamado.
-  2. O sistema pede confirmação ("Deseja realmente excluir o chamado #N?").
-  3. O usuário confirma.
+  . O usuário clica no botão "Excluir" do cartão do chamado.
+  . O sistema pede confirmação ("Deseja realmente excluir o chamado #N?").
+  . O usuário confirma.
   4. O sistema remove o chamado do LocalStorage e atualiza a lista.
 - Fluxo alternativo: se o usuário cancelar a confirmação, nada é apagado e a lista continua igual.
 - Fluxo de exceção: se o chamado não for encontrado, o sistema mostra um alerta de erro.
@@ -64,9 +64,9 @@ Editar chamado (melhoria 2)
 - Objetivo: corrigir a descrição e a prioridade de um chamado já criado.
 - Pré-condição: existe pelo menos um chamado cadastrado e o usuário está em "Ver Chamados".
 - Fluxo principal:
-  1. O usuário clica no botão "Editar" do cartão do chamado.
-  2. O sistema mostra o formulário preenchido com a descrição e a prioridade atuais.
-  3. O usuário altera os campos desejados e clica em "Salvar alterações".
+  . O usuário clica no botão "Editar" do cartão do chamado.
+  . O sistema mostra o formulário preenchido com a descrição e a prioridade atuais.
+  . O usuário altera os campos desejados e clica em "Salvar alterações".
   4. O sistema valida os campos, salva as mudanças e atualiza a lista.
 - Fluxo alternativo: se a descrição ficar vazia ou só com espaços, o sistema mostra "Preencha todos os campos." e não salva. Se o usuário clicar em "Cancelar", nada muda.
 - Pós-condição: o chamado mostra os novos dados e continua com o mesmo número, status e data de criação.
