@@ -354,4 +354,71 @@ textarea {
     }
 }
 
+/* Botão de edição do chamado */
+.botao-editar {
+    border: 1px solid #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
 
+.botao-editar:hover {
+    background: #dbeafe;
+}
+
+
+/* Formulário para editar um chamado existente */
+.cartao-edicao {
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.cartao-edicao h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.acoes-edicao {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.acoes-edicao .botao-principal {
+    width: auto;
+    margin-top: 0;
+    padding: 11px 18px;
+}
+
+.botao-cancelar {
+    padding: 11px 18px;
+    background: var(--superficie);
+    color: var(--tinta);
+    border: 1px solid var(--linha);
+    border-radius: 7px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao-cancelar:hover {
+    background: var(--fundo);
+}
+
+@media (max-width: 600px) {
+    .acoes-edicao {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .acoes-edicao .botao-principal {
+        width: 100%;
+    }
+}

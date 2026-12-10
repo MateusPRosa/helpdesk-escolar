@@ -44,6 +44,35 @@
             </div>
         </div>
 
+        <section id="area-edicao" class="cartao-edicao" hidden>
+            <h2>Editar chamado</h2>
+            <p class="subtitulo">Altere a descrição e a prioridade do chamado selecionado.</p>
+
+            <form id="form-edicao">
+                <input type="hidden" id="edicao-id">
+
+                <div class="campo">
+                    <label for="edicao-descricao">Descrição do problema</label>
+                    <textarea id="edicao-descricao" rows="4" required></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="edicao-prioridade">Prioridade</label>
+                    <select id="edicao-prioridade" required>
+                        <option value="Baixa">Baixa</option>
+                        <option value="Média">Média</option>
+                        <option value="Alta">Alta</option>
+                    </select>
+                </div>
+
+                <div class="acoes-edicao">
+                    <button type="submit" class="botao-principal">Salvar alterações</button>
+                    <button type="button" id="cancelar-edicao" class="botao-cancelar">Cancelar</button>
+                </div>
+                <p id="mensagem-edicao" class="mensagem-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
         <div id="lista-chamados" class="lista-chamados"></div>
 
         <p id="mensagem-vazia" class="mensagem-vazia" hidden>

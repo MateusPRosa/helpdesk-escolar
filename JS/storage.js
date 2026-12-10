@@ -90,6 +90,38 @@ function atualizarStatus(id, novoStatus) {
     return true;
 }
 
+
+// Atualiza a descrição e a prioridade de um chamado existente.
+function atualizarChamado(id, novosDados) {
+    const chamados = listarChamados();
+
+    const chamado = chamados.find(
+        chamado => chamado.id === id
+    );
+
+    if (!chamado) {
+        return false;
+    }
+
+    const descricao = novosDados.descricao.trim();
+    const prioridade = novosDados.prioridade;
+
+    if (!descricao) {
+        return false;
+    }
+
+    if (!["Baixa", "Média", "Alta"].includes(prioridade)) {
+        return false;
+    }
+
+    chamado.descricao = descricao;
+    chamado.prioridade = prioridade;
+
+    salvarListaCompleta(chamados);
+
+    return true;
+}
+
 // Filtra os chamados por status.
 function filtrarPorStatus(status) {
     const chamados = listarChamados();
