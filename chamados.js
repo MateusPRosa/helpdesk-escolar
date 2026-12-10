@@ -13,7 +13,7 @@ function renderizarLista() {
 
     const chamados = filtrarPorStatus(statusSelecionado);
 
-    containerLista.innerHTML = "";
+    containerLista.textContent = "";
 
     if (chamados.length === 0) {
         mensagemVazia.hidden = false;
@@ -123,7 +123,23 @@ function criarCartaoChamado(chamado) {
     label.htmlFor = `status-${chamado.id}`;
     seletorStatus.id = `status-${chamado.id}`;
 
-    rodape.append(label, seletorStatus);
+    
+
+    // Botão para excluir este chamado.
+    const botaoExcluir = criarElemento(
+        "button",
+        "botao-excluir",
+        "Excluir"
+    );
+
+    botaoExcluir.type = "button";
+    botaoExcluir.setAttribute(
+        "aria-label",
+        `Excluir chamado ${chamado.id}`
+    );
+    botaoExcluir.addEventListener("click", () => aoExcluirChamado(chamado.id));
+
+    rodape.append(label, seletorStatus, botaoExcluir);
 
     cartao.append(
         topo,
@@ -145,6 +161,25 @@ function aoMudarStatus(evento) {
 
     if (!sucesso) {
         alert("Não foi possível atualizar o status desse chamado.");
+        return;
+    }
+
+    renderizarLista();
+}
+
+
+// Executada quando o usuário clica no botão Excluir.
+function aoExcluirChamado(id) {
+    const confirmou = confirm(`Deseja realmente excluir o chamado #${id}?`);
+
+    if (!confirmou) {
+        return;
+    }
+
+    const sucesso = removerChamado(id);
+
+    if (!sucesso) {
+        alert("Não foi possível excluir esse chamado.");
         return;
     }
 
